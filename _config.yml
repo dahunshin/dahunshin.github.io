@@ -45,8 +45,10 @@ defaults:
   # 독서 글은 명조 본문과 인용 상자를 씁니다.
   - scope: { path: "reading", type: posts }
     values: { essay: true }
-  # 검색 엔진의 소유권 확인 파일(google….html)은 사이트맵에 넣지 않습니다.
+  # 검색 엔진의 소유권 확인 파일(google….html, naver….html)은 사이트맵에 넣지 않습니다.
   - scope: { path: "google*.html" }
+    values: { sitemap: false }
+  - scope: { path: "naver*.html" }
     values: { sitemap: false }
 
 exclude:

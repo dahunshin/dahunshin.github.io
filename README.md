@@ -134,7 +134,7 @@ npx wrangler deploy                                                # Cloudflare�
 | `assets/js/admin.js` | 관리 쪽: 댓글이 달린 글의 목록과, 고른 글의 댓글 지우기 |
 | `worker/` | 하트·방문자 수·댓글을 맡는 서버. 사이트에는 포함되지 않습니다 |
 | `index.html`, `about.md`, `404.html` | 첫 화면, 소개, 없는 주소 안내 |
-| `google….html` | Google Search Console의 소유권 확인 파일. 지우면 확인이 풀립니다 |
+| `google….html`, `naver….html` | Google Search Console과 네이버 서치어드바이저의 소유권 확인 파일. 지우면 확인이 풀립니다 |
 | `admin.html` | 관리 쪽 (`/admin/`). 꼬리말의 "관리"로 들어갑니다. 사이트맵·검색에는 나오지 않습니다 |
 
 갈래를 늘리려면 `_config.yml`의 `sections`에 한 줄을 더하고, 같은 이름의 폴더에 `index.html`(`tech/index.html`을 복사해 `title`과 `section`만 고침)과 `_posts/`를 만듭니다.
