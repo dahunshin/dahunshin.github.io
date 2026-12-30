@@ -1,0 +1,266 @@
+/* dahunshin.github.io 스타일시트
+   색과 글꼴은 아래 변수만 고치면 전체에 반영됩니다. */
+
+:root {
+  --bg: #ffffff;
+  --ink: #2b2a26;          /* 글자 */
+  --muted: #736e64;        /* 날짜, 부제 */
+  --rule: #e6e3dc;         /* 옅은 선 */
+  --rule-strong: #bdb9b0;  /* 제목 위아래 선 */
+  --paper: #fdfaf3;        /* 인용 상자 */
+  --accent: #b5573d;       /* 링크, 현재 메뉴 */
+  --code-bg: #f6f4ef;
+
+  --sans: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  --serif: "Gowun Batang", "Nanum Myeongjo", AppleMyungjo, Batang, serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "D2Coding", monospace;
+
+  /* 코드 색 */
+  --hl-comment: #7d786e;
+  --hl-keyword: #a0432b;
+  --hl-string: #4d6b35;
+  --hl-number: #855600;
+  --hl-name: #35598a;
+
+  color-scheme: light;
+}
+
+/* 어두운 화면. 머리말의 버튼으로 켜고 끈다. (기기의 화면 모드는 따라가지 않고, 인쇄할 때는 늘 밝은 화면이다.) */
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --bg: #18191b;
+    --ink: #e5e2da;
+    --muted: #a19c91;
+    --rule: #2f3033;
+    --rule-strong: #4c4c4e;
+    --paper: #22211d;
+    --accent: #e0957a;
+    --code-bg: #212225;
+
+    --hl-comment: #8f8a80;
+    --hl-keyword: #e39a80;
+    --hl-string: #a8c08a;
+    --hl-number: #d9b26a;
+    --hl-name: #8fb4dd;
+  }
+}
+
+/* ---------- 바탕 ---------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+a { color: inherit; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+/* 본문 폭 800px + 양옆 여백 */
+.wrap { max-width: 840px; margin: 0 auto; padding: 0 20px; }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+
+.skip {
+  position: absolute; left: 12px; top: -48px; z-index: 10;
+  padding: 8px 12px; background: var(--ink); color: var(--bg); text-decoration: none;
+}
+.skip:focus { top: 12px; }
+
+/* ---------- 머리말과 꼬리말 ---------- */
+
+.site-head .wrap {
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: 4px 14px; padding-top: 24px; padding-bottom: 24px;
+}
+.site-title { font-size: 17px; font-weight: 700; text-decoration: none; }
+.site-nav { display: flex; gap: 22px; margin-left: auto; font-size: 15px; }
+
+/* 화면 모드 버튼: 밝은 화면에서는 달, 어두운 화면에서는 해 */
+.theme-toggle {
+  display: grid; place-items: center; width: 36px; height: 36px; margin-right: -9px; padding: 0;
+  border: 0; border-radius: 50%; background: none; color: var(--muted); cursor: pointer;
+}
+.theme-toggle[hidden] { display: none; }
+.theme-toggle:hover { background: var(--code-bg); color: var(--ink); }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theme-toggle svg { width: 18px; height: 18px; }
+.theme-toggle .sun { display: none; }
+[data-theme="dark"] .theme-toggle .sun { display: block; }
+[data-theme="dark"] .theme-toggle .moon { display: none; }
+.site-nav a { padding: 8px 0; color: var(--muted); text-decoration: none; }
+.site-nav a:hover { color: var(--ink); }
+.site-nav a[aria-current] { color: var(--ink); box-shadow: 0 -2px 0 var(--accent) inset; }
+
+main.wrap { padding-top: 28px; padding-bottom: 96px; }
+
+.site-foot { border-top: 1px solid var(--rule); }
+.site-foot .wrap {
+  display: flex; justify-content: space-between;
+  padding-top: 22px; padding-bottom: 40px; font-size: 14px; color: var(--muted);
+}
+.site-foot a { text-decoration: none; }
+.site-foot a:hover { color: var(--accent); }
+
+/* ---------- 목록 ---------- */
+
+.page-title { margin: 0 0 28px; font-size: 26px; font-weight: 700; line-height: 1.4; }
+.empty { color: var(--muted); }
+.empty a { color: var(--accent); }
+
+.post-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule-strong); }
+.post-list li {
+  display: grid; grid-template-columns: 6.5em 1fr auto; gap: 4px 16px; align-items: baseline;
+  padding: 18px 0; border-bottom: 1px solid var(--rule);
+}
+.post-list time { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.post-list a {
+  font-size: 18px; font-weight: 600; line-height: 1.5; text-decoration: none;
+  word-break: keep-all; overflow-wrap: break-word;
+}
+.post-list a:hover { color: var(--accent); }
+.post-list .sub { display: block; margin-top: 2px; font-size: 15px; color: var(--muted); word-break: keep-all; }
+.post-list .label { font-size: 13px; color: var(--muted); white-space: nowrap; }
+
+@media (max-width: 560px) {
+  .post-list li { grid-template-columns: 1fr auto; }
+  .post-list .entry { grid-column: 1 / -1; grid-row: 2; }
+}
+
+/* ---------- 글 머리 ---------- */
+
+.post-head {
+  margin-bottom: 44px; padding: 24px 0 26px;
+  border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule-strong);
+}
+.post-meta { margin: 0 0 8px; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.post-meta a { text-decoration: none; }
+.post-meta a:hover { color: var(--accent); }
+.post-head h1 {
+  margin: 0; font-size: 24px; font-weight: 700; line-height: 1.45;
+  word-break: keep-all; overflow-wrap: break-word; text-wrap: balance;
+}
+
+.post-foot { margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--rule); font-size: 15px; }
+.post-foot a { color: var(--muted); text-decoration: none; }
+.post-foot a:hover { color: var(--accent); }
+
+/* ---------- 공감 하트와 방문자 수 ---------- */
+
+.reactions { margin-top: 56px; text-align: center; }
+.reactions:not([hidden]) + .post-foot { margin-top: 48px; }
+.heart {
+  display: inline-flex; align-items: center; gap: 8px; padding: 9px 20px;
+  border: 1px solid var(--rule-strong); border-radius: 999px; background: none;
+  color: var(--muted); font-family: var(--sans); font-size: 15px; line-height: 1.4; cursor: pointer;
+}
+.heart svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.heart:hover, .heart[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.heart[aria-pressed="true"] svg { fill: currentColor; }
+.heart-count, .visits, .post-views { font-variant-numeric: tabular-nums; }
+
+/* ---------- 글 본문 (기술 글 기준) ---------- */
+
+.post-body { font-size: 17px; line-height: 1.8; word-break: keep-all; overflow-wrap: break-word; }
+.post-body > :first-child { margin-top: 0; }
+.post-body > :last-child { margin-bottom: 0; }
+
+.post-body p { margin: 0 0 1.25em; text-wrap: pretty; }
+.post-body h2 { margin: 2.4em 0 0.8em; font-size: 23px; line-height: 1.4; }
+.post-body h3 { margin: 2em 0 0.6em; font-size: 19px; line-height: 1.5; }
+.post-body h4 { margin: 1.8em 0 0.5em; font-size: 17px; }
+.post-body a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.post-body ul, .post-body ol { margin: 0 0 1.25em; padding-left: 1.4em; }
+.post-body li + li { margin-top: 0.3em; }
+.post-body li > ul, .post-body li > ol { margin: 0.3em 0 0; }
+.post-body img { max-width: 100%; height: auto; }
+.post-body hr { margin: 2.6em 0; border: 0; border-top: 1px solid var(--rule); }
+
+.post-body blockquote {
+  margin: 1.5em 0; padding: 0.1em 0 0.1em 1.1em;
+  border-left: 3px solid var(--rule-strong); color: var(--muted);
+}
+.post-body blockquote > :last-child { margin-bottom: 0; }
+
+.post-body code {
+  padding: 0.15em 0.4em; border-radius: 4px; background: var(--code-bg);
+  font-family: var(--mono); font-size: 0.86em; word-break: normal;
+}
+.post-body pre {
+  margin: 0 0 1.4em; padding: 16px 18px; overflow-x: auto; border-radius: 6px; background: var(--code-bg);
+  font-family: var(--mono); font-size: 14px; line-height: 1.65; word-break: normal; tab-size: 4;
+}
+.post-body pre code { padding: 0; border-radius: 0; background: none; font-size: inherit; }
+
+.post-body table {
+  display: block; width: max-content; max-width: 100%; margin: 0 0 1.4em; overflow-x: auto;
+  border-collapse: collapse; font-size: 15px; line-height: 1.6;
+}
+.post-body th, .post-body td { padding: 8px 14px 8px 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.post-body th { border-bottom-color: var(--rule-strong); font-weight: 600; }
+
+.post-body .footnotes { margin-top: 3em; padding-top: 1em; border-top: 1px solid var(--rule); font-size: 15px; }
+
+/* ---------- 독서 글: 명조 본문과 인용 상자 ---------- */
+
+/* 폭 800px에 18px이면 한 줄이 약 44자다. 좁은 화면에서는 17px로 둔다. */
+.essay .post-body { font-family: var(--serif); font-size: 18px; line-height: 1.9; }
+@media (max-width: 560px) { .essay .post-body { font-size: 17px; } }
+
+/* 빈 줄 하나 = 글줄 하나 */
+.essay .post-body p { margin: 0 0 1.9em; }
+
+/* 인용(>)은 종이색 상자가 된다. 위아래 여백과 연 사이를 모두 시의 한 줄 높이(2em)로 맞춘다. */
+.essay .post-body blockquote {
+  margin: 2.4em 0; padding: 2em 5%; border: 0;
+  background: var(--paper); color: var(--ink); line-height: 2;
+}
+.essay .post-body blockquote p { margin: 0 0 2em; }
+.essay .post-body blockquote > :last-child { margin-bottom: 0; }
+
+/* 연 사이 빈 줄에 >를 빠뜨려 인용이 둘로 나뉘어도 한 상자로 이어 붙인다. */
+.essay .post-body blockquote + blockquote { margin-top: -2.4em; padding-top: 0; }
+
+/* 인용 끝의 "- 「제목」 전문" 줄은 오른쪽에 붙는 출처 줄이 된다. */
+.essay .post-body blockquote > ul:last-child { margin: 0; padding: 0; list-style: none; text-align: right; }
+.essay .post-body blockquote > ul:last-child > li::before { content: "— "; }
+
+/* 시 본문 없이 출처 줄만 둔 인용은 자리를 잡아 두는 상자다. 높이를 지키고 출처 줄은 아래에 붙인다. */
+.essay .post-body blockquote > ul:only-child {
+  display: flex; flex-direction: column; justify-content: flex-end; min-height: 9em;
+}
+
+/* ---------- 코드 색 (Rouge) ---------- */
+
+.highlight .c, .highlight .ch, .highlight .cd, .highlight .cm, .highlight .cp, .highlight .cpf, .highlight .c1, .highlight .cs { color: var(--hl-comment); }
+.highlight .k, .highlight .kc, .highlight .kd, .highlight .kn, .highlight .kp, .highlight .kr, .highlight .kt, .highlight .kv,
+.highlight .ow, .highlight .nt { color: var(--hl-keyword); }
+.highlight .s, .highlight .sa, .highlight .sb, .highlight .sc, .highlight .dl, .highlight .sd, .highlight .s2, .highlight .se,
+.highlight .sh, .highlight .si, .highlight .sx, .highlight .sr, .highlight .s1, .highlight .ss { color: var(--hl-string); }
+.highlight .m, .highlight .mb, .highlight .mf, .highlight .mh, .highlight .mi, .highlight .il, .highlight .mo, .highlight .mx,
+.highlight .na, .highlight .l, .highlight .ld { color: var(--hl-number); }
+.highlight .nf, .highlight .fm, .highlight .nc, .highlight .nd, .highlight .ne, .highlight .nb, .highlight .bp { color: var(--hl-name); }
+.highlight .gd { color: var(--hl-keyword); }
+.highlight .gi { color: var(--hl-string); }
+.highlight .gh, .highlight .gu { color: var(--hl-comment); font-weight: 600; }
+.highlight .err { color: inherit; background: none; }
+
+/* ---------- 인쇄 ---------- */
+
+@media print {
+  .site-head, .site-foot, .post-foot, .reactions, .skip { display: none; }
+  main { padding: 0; }
+  .essay .post-body blockquote { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

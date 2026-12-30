@@ -1,0 +1,19 @@
+// 공감 하트와 방문자 수를 세는 서버의 설정. 사용법은 저장소 README의 "하트와 방문자 수"를 보세요.
+{
+  "name": "dahunshin-blog-api",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "dahunshin-blog",
+      // Cloudflare에 만든 저장소의 이름표. 비밀 값이 아니다.
+      "database_id": "82932e59-cb23-443d-a85c-2c5729de955a"
+    }
+  ],
+  "vars": {
+    // 이 주소에서 온 요청만 받는다. 두 번째는 미리 보기용.
+    "ALLOWED_ORIGINS": "https://dahunshin.github.io,http://localhost:4000"
+  }
+}

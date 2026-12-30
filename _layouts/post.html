@@ -1,0 +1,34 @@
+---
+layout: default
+---
+{%- assign key = page.categories | first -%}
+{%- assign section_name = site.sections[key] | default: key -%}
+{%- assign section_path = key | prepend: '/' | append: '/' -%}
+<article class="post{% if page.essay %} essay{% endif %}" data-path="{{ page.url }}">
+  <header class="post-head">
+    <p class="post-meta">
+      {%- if key %}<a href="{{ section_path | relative_url }}">{{ section_name }}</a> · {% endif -%}
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d" }}</time>
+      <span class="post-views" hidden> · 조회 <span data-views></span></span>
+    </p>
+    <h1>{{ page.title | escape }}{% if page.subtitle %} — {{ page.subtitle | escape }}{% endif %}</h1>
+  </header>
+
+  <div class="post-body">
+{{ content }}
+  </div>
+
+  <div class="reactions" hidden>
+    <button class="heart" type="button" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"/></svg>
+      <span>공감</span>
+      <span class="heart-count">0</span>
+    </button>
+  </div>
+
+  {%- if key %}
+  <footer class="post-foot">
+    <a href="{{ section_path | relative_url }}">← {{ section_name }} 글 목록</a>
+  </footer>
+  {%- endif %}
+</article>

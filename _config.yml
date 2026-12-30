@@ -1,0 +1,54 @@
+# 사이트 기본 정보. 머리말·꼬리말·RSS·검색 엔진용 정보에 함께 쓰입니다.
+# title은 브라우저 탭·RSS·검색 결과에 쓰이는 이름, header_title은 화면 왼쪽 위에 보이는 이름입니다.
+title: dahunshin
+header_title: 신다훈(dahunshin)
+# 소개 문구는 쓰지 않습니다. 이 줄을 지우면 GitHub이 저장소의 설명을 대신 넣으므로 빈 값으로 둡니다.
+description: ""
+author: dahunshin
+# 공감 하트와 방문자 수를 세는 서버(worker/ 폴더)의 주소. 비워 두면 하트와 숫자가 나오지 않습니다.
+api_url: "https://dahunshin-blog-api.dahunshin.workers.dev"
+lang: ko
+url: "https://dahunshin.github.io"
+baseurl: ""
+
+# 글 날짜를 한국 시간으로 셉니다. (없으면 오늘 날짜 글이 '미래 글'로 빠질 수 있습니다.)
+timezone: Asia/Seoul
+
+# 갈래. 폴더 이름: 화면에 보일 이름. 메뉴에도 이 순서로 나옵니다.
+sections:
+  tech: 기술
+  reading: 독서
+
+# 글 주소: /갈래/파일이름/  (예: /reading/carrot/)
+permalink: /:categories/:title/
+
+# GitHub Pages가 기본으로 얹는 테마를 끕니다. 이 저장소의 _layouts와 CSS만 씁니다.
+theme: null
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  # 원고에서 줄을 바꾼 자리에서 화면에서도 줄을 바꿉니다.
+  hard_wrap: true
+  # 따옴표와 문장부호를 쓴 그대로 둡니다. ("..." → “…”, ... → … 같은 자동 변환을 끕니다.)
+  smart_quotes: apos,apos,quot,quot
+  gfm_quirks: [paragraph_end, no_auto_typographic]
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+  # 독서 글은 명조 본문과 인용 상자를 씁니다.
+  - scope: { path: "reading", type: posts }
+    values: { essay: true }
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - worker

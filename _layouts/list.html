@@ -1,0 +1,6 @@
+---
+layout: default
+---
+{%- assign posts = site.categories[page.section] -%}
+<h1 class="page-title">{{ page.title | escape }}</h1>
+{% include post-list.html posts=posts %}

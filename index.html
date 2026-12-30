@@ -1,0 +1,5 @@
+---
+layout: default
+---
+<h1 class="visually-hidden">{{ site.header_title | default: site.title | escape }}</h1>
+{% include post-list.html posts=site.posts labels=true %}
