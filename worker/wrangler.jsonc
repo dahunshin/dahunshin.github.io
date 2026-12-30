@@ -1,4 +1,7 @@
-// 공감 하트와 방문자 수를 세는 서버의 설정. 사용법은 저장소 README의 "하트와 방문자 수"를 보세요.
+// 공감 하트·방문자 수·댓글을 맡는 서버의 설정. 사용법은 저장소 README의 "하트와 방문자 수", "댓글"을 보세요.
+// 비밀 값 두 개는 이 파일에 적지 않고 `npx wrangler secret put <이름>`으로 서버에 직접 등록합니다.
+//   ADMIN_KEY      : 관리용 암호 (16자 이상)
+//   COMMENT_SECRET : 댓글 비밀번호를 저장할 때 섞는 값. 아무도 외울 필요가 없는 무작위 값
 {
   "name": "dahunshin-blog-api",
   "main": "src/index.js",
@@ -14,6 +17,8 @@
   ],
   "vars": {
     // 이 주소에서 온 요청만 받는다. 두 번째는 미리 보기용.
-    "ALLOWED_ORIGINS": "https://dahunshin.github.io,http://localhost:4000"
+    "ALLOWED_ORIGINS": "https://dahunshin.github.io,http://localhost:4000",
+    // 댓글 이름으로 쓸 수 없는 이름. 블로그 주인으로 보일 수 있는 이름을 막는다. (관리용 암호를 넣은 브라우저에서는 쓸 수 있다.)
+    "RESERVED_NAMES": "신다훈,dahunshin,글쓴이,관리자,운영자"
   }
 }

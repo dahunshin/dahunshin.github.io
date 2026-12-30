@@ -53,6 +53,9 @@
 
 html { -webkit-text-size-adjust: 100%; }
 
+/* hidden을 단 요소는 display를 따로 준 것이라도 보이지 않게 한다. */
+[hidden] { display: none !important; }
+
 body {
   margin: 0;
   background: var(--bg);
@@ -93,7 +96,6 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   display: grid; place-items: center; width: 36px; height: 36px; margin-right: -9px; padding: 0;
   border: 0; border-radius: 50%; background: none; color: var(--muted); cursor: pointer;
 }
-.theme-toggle[hidden] { display: none; }
 .theme-toggle:hover { background: var(--code-bg); color: var(--ink); }
 .theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .theme-toggle svg { width: 18px; height: 18px; }
@@ -112,6 +114,7 @@ main.wrap { padding-top: 28px; padding-bottom: 96px; }
   padding-top: 22px; padding-bottom: 40px; font-size: 14px; color: var(--muted);
 }
 .site-foot a { text-decoration: none; }
+.foot-links { display: flex; gap: 16px; }
 .site-foot a:hover { color: var(--accent); }
 
 /* ---------- 목록 ---------- */
@@ -157,19 +160,161 @@ main.wrap { padding-top: 28px; padding-bottom: 96px; }
 .post-foot a { color: var(--muted); text-decoration: none; }
 .post-foot a:hover { color: var(--accent); }
 
-/* ---------- 공감 하트와 방문자 수 ---------- */
+/* ---------- 글 아래 오른쪽의 칩: 공감 하트와 댓글 ---------- */
 
-.reactions { margin-top: 56px; text-align: center; }
-.reactions:not([hidden]) + .post-foot { margin-top: 48px; }
-.heart {
+.reactions { display: flex; justify-content: flex-end; align-items: center; gap: 10px; margin-top: 56px; }
+.reactions:not([hidden]) ~ .post-foot { margin-top: 48px; }
+.chip {
   display: inline-flex; align-items: center; gap: 8px; padding: 9px 20px;
   border: 1px solid var(--rule-strong); border-radius: 999px; background: none;
   color: var(--muted); font-family: var(--sans); font-size: 15px; line-height: 1.4; cursor: pointer;
 }
-.heart svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
-.heart:hover, .heart[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.chip svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* 하트는 눌렀으면 속을 채우고, 댓글 칩은 열려 있으면 테두리 색만 바꾼다. */
+.chip:hover, .heart[aria-pressed="true"], .comment-toggle[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); }
 .heart[aria-pressed="true"] svg { fill: currentColor; }
-.heart-count, .visits, .post-views { font-variant-numeric: tabular-nums; }
+.heart-count, .comment-count, .visits, .post-views { font-variant-numeric: tabular-nums; }
+
+/* ---------- 댓글 ---------- */
+
+.comments { margin-top: 28px; font-family: var(--sans); font-size: 15px; line-height: 1.7; }
+
+/* 첫 줄: 댓글 수 */
+.comment-total { margin: 0; padding-bottom: 10px; border-bottom: 1px solid var(--rule-strong); }
+.comment-total .comment-count { color: var(--accent); }
+
+/* 댓글 하나와 그 답글이 한 묶음이고, 묶음 사이에만 선을 긋는다. */
+.comment-list, .comment-replies { list-style: none; margin: 0; padding: 0; }
+.comment-thread { padding: 20px 0; border-bottom: 1px solid var(--rule); }
+/* 답글은 들여 써서 어느 댓글에 단 것인지 보인다. */
+.comment-replies { padding-left: 32px; }
+.comment-replies > li { margin-top: 20px; }
+@media (max-width: 560px) { .comment-replies { padding-left: 20px; } }
+
+.comment-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin-bottom: 4px; }
+.comment-name { font-weight: 600; overflow-wrap: anywhere; }
+.comment-owner {
+  padding: 0 7px; border: 1px solid var(--accent); border-radius: 999px;
+  color: var(--accent); font-size: 12px; line-height: 1.6; white-space: nowrap;
+}
+.comment-time { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.comment-time a { text-decoration: none; }
+.comment-time a:hover { color: var(--accent); }
+/* 댓글은 쓴 그대로, 줄바꿈도 그대로 보여 준다. */
+.comment-body { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+/* 쓴 사람이 지웠지만 답글이 달려 있어 자리만 남은 댓글 */
+.comment.is-deleted .comment-body { color: var(--muted); }
+
+/* 댓글 아래의 "답글달기", "고치기", "지우기" */
+.comment-actions { display: flex; gap: 14px; margin-top: 6px; }
+.comment-action, .admin-logout {
+  padding: 0; border: 0; background: none;
+  color: var(--muted); font: inherit; font-size: 13px; cursor: pointer;
+}
+.comment-action:hover, .admin-logout:hover { color: var(--accent); }
+.comment-action:focus-visible, .admin-logout:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+
+.comment-status { margin: 0; padding: 16px 0; color: var(--muted); }
+
+.comment-form, .admin-login { display: grid; gap: 10px; margin-top: 24px; }
+/* 댓글 아래에 여는 입력란(답글달기·고치기·지우기). 답글 입력란은 답글과 같은 만큼 들여 쓴다. */
+.comment-inline-form { margin-top: 14px; }
+.comment-reply-form { margin: 16px 0 0 32px; }
+@media (max-width: 560px) { .comment-reply-form { margin-left: 20px; } }
+/* 이름과 비밀번호는 한 줄에 나란히 */
+.comment-form-who { display: flex; gap: 10px; }
+.comment-form input, .comment-form textarea, .admin-login input {
+  display: block; width: 100%; margin: 0; padding: 10px 12px;
+  border: 1px solid var(--rule-strong); border-radius: 6px; background: var(--bg); color: var(--ink);
+  font-family: var(--sans); font-size: 16px; line-height: 1.6; /* 16px보다 작으면 휴대폰에서 누를 때 화면이 확대된다 */
+}
+.comment-form input, .admin-login input { max-width: 16em; }
+.comment-form-who input { min-width: 0; }
+.comment-form textarea { min-height: 7em; resize: vertical; }
+.comment-inline-form textarea { min-height: 5em; }
+.comment-form input:focus-visible, .comment-form textarea:focus-visible, .admin-login input:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent;
+}
+.comment-form ::placeholder, .admin-login ::placeholder { color: var(--muted); opacity: 1; }
+.comment-form-foot { display: flex; align-items: center; gap: 8px; }
+.comment-note, .admin-note { margin: 0; color: var(--muted); font-size: 14px; }
+/* 안내 글은 왼쪽에, 단추는 오른쪽 끝에 둔다. */
+.comment-form-foot .comment-note { margin-right: auto; }
+.comment-form button, .admin-login button {
+  flex: none; justify-self: start; padding: 8px 22px; border: 1px solid var(--ink); border-radius: 999px;
+  background: var(--ink); color: var(--bg); font-family: var(--sans); font-size: 15px; line-height: 1.4; cursor: pointer;
+}
+.comment-form .comment-cancel { border-color: var(--rule-strong); background: none; color: var(--muted); }
+.comment-form button:focus-visible, .admin-login button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.comment-form button:disabled { opacity: 0.5; cursor: default; }
+
+/* ---------- 관리 쪽 ---------- */
+
+.admin { font-family: var(--sans); font-size: 15px; line-height: 1.7; }
+.admin p { margin: 0; }
+.admin-login { margin-top: 0; }
+.admin-bar {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px;
+  padding-bottom: 10px; border-bottom: 1px solid var(--rule-strong); color: var(--muted);
+}
+.admin-logout { text-decoration: underline; text-underline-offset: 3px; }
+
+/* 댓글이 달린 글의 목록. 줄을 누르면 오른쪽에 그 글의 댓글이 열린다. */
+.admin-posts { list-style: none; margin: 0; padding: 0; }
+.admin-posts li { border-bottom: 1px solid var(--rule); }
+.admin-post {
+  display: block; width: 100%; padding: 16px 0; border: 0; background: none;
+  color: inherit; font: inherit; text-align: left; cursor: pointer;
+}
+.admin-post:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+.admin-post-title { display: block; font-size: 17px; font-weight: 600; line-height: 1.5; word-break: keep-all; overflow-wrap: break-word; }
+.admin-post-meta { display: block; margin-top: 2px; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.admin-post:hover .admin-post-title, .admin-posts .is-open .admin-post-title { color: var(--accent); }
+
+/* 상자가 열려 있는 동안 뒤를 어둡게 가린다. 가린 곳을 누르면 상자가 닫힌다. */
+.admin-dim { position: fixed; inset: 0; z-index: 19; background: rgba(0, 0, 0, 0.4); }
+
+/* 오른쪽 상자: 화면의 절반에 조금 못 미치는 폭. 좁은 화면에서는 화면 전체를 쓴다. */
+.admin-side {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 20;
+  display: flex; flex-direction: column; width: 46vw; min-width: 380px; max-width: 100%;
+  background: var(--bg); box-shadow: -12px 0 32px rgba(0, 0, 0, 0.12);
+}
+.admin-side:focus { outline: none; }
+@media (max-width: 720px) { .admin-side { width: 100%; min-width: 0; } }
+.admin-side-head { display: flex; align-items: baseline; gap: 14px; padding: 22px 24px 14px; border-bottom: 1px solid var(--rule-strong); }
+.admin-side-title { flex: 1; min-width: 0; margin: 0; font-size: 17px; line-height: 1.5; word-break: keep-all; overflow-wrap: break-word; }
+.admin-side-link, .admin-close {
+  flex: none; padding: 0; border: 0; background: none;
+  color: var(--muted); font: inherit; font-size: 13px; text-decoration: none; cursor: pointer;
+}
+.admin-side-link:hover, .admin-close:hover { color: var(--accent); }
+.admin-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+.admin-side-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 24px; }
+/* 가로선 아래 첫 줄은 댓글 수. 글 쪽의 댓글창과 같은 모양이고, 바로 위에 굵은 선이 있으므로 아래 선은 옅게 둔다. */
+.admin-side .comment-total { padding-top: 14px; border-bottom-color: var(--rule); }
+.admin-side-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 24px; border-top: 1px solid var(--rule-strong); }
+.admin-all { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14px; cursor: pointer; }
+.admin-delete {
+  padding: 8px 20px; border: 1px solid var(--ink); border-radius: 999px;
+  background: var(--ink); color: var(--bg); font-family: var(--sans); font-size: 15px; line-height: 1.4; cursor: pointer;
+}
+.admin-delete:disabled { opacity: 0.4; cursor: default; }
+.admin-delete:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 댓글 한 줄. 줄 어디를 눌러도 골라지고, 고른 줄은 종이색이 된다. 오른쪽 끝에는 "고치기"가 있다. */
+.admin-item { display: flex; align-items: flex-start; gap: 16px; }
+.admin-item .comment-action { flex: none; margin-top: 2px; }
+/* 고치기 입력란은 댓글의 글자와 왼쪽을 맞춘다. */
+.admin-editor { margin-left: 28px; }
+.admin-pick { flex: 1; min-width: 0; display: flex; align-items: flex-start; gap: 12px; margin: -8px; padding: 8px; border-radius: 6px; cursor: pointer; }
+.admin-pick.is-picked { background: var(--paper); }
+.admin-pick input, .admin-all input { flex: none; width: 16px; height: 16px; margin: 0; accent-color: var(--accent); }
+.admin-pick input { margin-top: 5px; }
+.admin-pick-text { flex: 1; min-width: 0; }
+.admin-pick .comment-body { display: block; }
+.admin-pick.is-deleted .comment-body { color: var(--muted); }
 
 /* ---------- 글 본문 (기술 글 기준) ---------- */
 
@@ -260,7 +405,7 @@ main.wrap { padding-top: 28px; padding-bottom: 96px; }
 /* ---------- 인쇄 ---------- */
 
 @media print {
-  .site-head, .site-foot, .post-foot, .reactions, .skip { display: none; }
+  .site-head, .site-foot, .post-foot, .reactions, .comments, .skip { display: none; }
   main { padding: 0; }
   .essay .post-body blockquote { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }

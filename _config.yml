@@ -5,7 +5,7 @@ header_title: 신다훈(dahunshin)
 # 소개 문구는 쓰지 않습니다. 이 줄을 지우면 GitHub이 저장소의 설명을 대신 넣으므로 빈 값으로 둡니다.
 description: ""
 author: dahunshin
-# 공감 하트와 방문자 수를 세는 서버(worker/ 폴더)의 주소. 비워 두면 하트와 숫자가 나오지 않습니다.
+# 공감 하트·방문자 수·댓글을 맡는 서버(worker/ 폴더)의 주소. 비워 두면 하트·숫자·댓글이 나오지 않습니다.
 api_url: "https://dahunshin-blog-api.dahunshin.workers.dev"
 lang: ko
 url: "https://dahunshin.github.io"

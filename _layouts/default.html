@@ -12,6 +12,9 @@
 {%- assign tab_subtitle = page.subtitle | split: " (" | first %}
 <title>{% if page.title %}{{ page.title | escape }}{% if tab_subtitle %} — {{ tab_subtitle | escape }}{% endif %} | {% endif %}{{ site.title | escape }}</title>
 {% seo title=false %}
+{%- if page.noindex %}
+<meta name="robots" content="noindex">
+{%- endif %}
 {% feed_meta %}
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b5573d'/%3E%3C/svg%3E">
 {%- if page.essay %}
@@ -45,11 +48,19 @@
 {{ content }}
 </main>
 
+{%- comment %} 미리 보기에서는 이 컴퓨터에서 띄운 시험용 서버를, 실제 사이트에서는 _config.yml의 api_url을 쓴다. {% endcomment %}
+{%- if jekyll.environment == "development" %}{% assign api = "http://localhost:8787" %}{% else %}{% assign api = site.api_url %}{% endif %}
 <footer class="site-foot">
   <div class="wrap">
     <span>© {{ site.time | date: "%Y" }} {{ site.author | escape }}</span>
     <span class="visits" hidden>오늘 <span data-today></span> · 전체 <span data-total></span></span>
-    <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+    <span class="foot-links">
+      {%- comment %} 관리 쪽으로 가는 링크는 누구에게나 보인다. 들어가도 관리용 암호를 넣어야 쓸 수 있다. {% endcomment %}
+      {%- if api and api != "" %}
+      <a href="{{ '/admin/' | relative_url }}">관리</a>
+      {%- endif %}
+      <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+    </span>
   </div>
 </footer>
 
@@ -80,10 +91,14 @@
     show(root.getAttribute('data-theme') === 'dark');
   })();
 </script>
-{%- comment %} 미리 보기에서는 이 컴퓨터에서 띄운 시험용 서버를, 실제 사이트에서는 _config.yml의 api_url을 쓴다. {% endcomment %}
-{%- if jekyll.environment == "development" %}{% assign api = "http://localhost:8787" %}{% else %}{% assign api = site.api_url %}{% endif %}
 {%- if api and api != "" %}
 <script src="{{ '/assets/js/stats.js' | relative_url }}?v={{ site.time | date: '%s' }}" data-api="{{ api }}" defer></script>
+{%- if page.layout == "post" %}
+<script src="{{ '/assets/js/comments.js' | relative_url }}?v={{ site.time | date: '%s' }}" data-api="{{ api }}" defer></script>
+{%- endif %}
+{%- if page.admin %}
+<script src="{{ '/assets/js/admin.js' | relative_url }}?v={{ site.time | date: '%s' }}" data-api="{{ api }}" defer></script>
+{%- endif %}
 {%- endif %}
 </body>
 </html>

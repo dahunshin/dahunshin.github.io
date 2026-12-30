@@ -1,5 +1,6 @@
-/* 공감 하트와 방문자 수.
-   서버 주소가 없거나 서버가 답하지 않으면 아무것도 보이지 않고, 글은 그대로 읽힌다. */
+/* 공감 하트와 방문자 수, 그리고 댓글 칩의 숫자.
+   서버 주소가 없거나 서버가 답하지 않으면 아무것도 보이지 않고, 글은 그대로 읽힌다.
+   댓글창을 여닫고 댓글을 쓰는 일은 comments.js가 맡는다. */
 (function () {
   var script = document.currentScript;
   var api = script && script.getAttribute('data-api');
@@ -51,6 +52,8 @@
       views.querySelector('[data-views]').textContent = number(data.views);
       views.hidden = false;
     }
+    var comments = document.querySelectorAll('.comment-count'); // 댓글 칩과 댓글창 첫 줄
+    for (var i = 0; i < comments.length; i++) comments[i].textContent = number(data.comments);
     heart(data.hearts);
   }).catch(function () {});
 

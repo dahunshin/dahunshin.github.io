@@ -1,0 +1,59 @@
+---
+layout: default
+title: 관리
+permalink: /admin/
+# 꼬리말의 "관리" 링크로 들어가는 쪽입니다. 검색 엔진과 사이트맵에는 알리지 않습니다.
+admin: true
+noindex: true
+sitemap: false
+---
+<section class="admin">
+  <h1 class="page-title">{{ page.title }}</h1>
+  <noscript><p>자바스크립트가 켜져 있어야 쓸 수 있습니다.</p></noscript>
+
+  <form class="admin-login" novalidate hidden>
+    <p>관리용 암호를 넣으면 글마다 달린 댓글을 보고, 고치거나 지울 수 있습니다. 암호는 이 브라우저에만 기억해 둡니다.</p>
+    <label class="visually-hidden" for="admin-key">관리용 암호</label>
+    <input id="admin-key" name="key" type="password" placeholder="관리용 암호" autocomplete="current-password">
+    <button type="submit">확인</button>
+    <p class="admin-note" role="alert"></p>
+  </form>
+
+  <div class="admin-main" hidden>
+    <p class="admin-bar">
+      <span class="admin-summary"></span>
+      <button class="admin-logout" type="button">이 브라우저에서 암호 지우기</button>
+    </p>
+    {%- comment %} 모든 글의 제목을 숨겨 두고, admin.js가 댓글이 달린 글만 최근 댓글 순으로 보여 준다. {% endcomment %}
+    <ul class="admin-posts">
+      {%- for post in site.posts %}
+      <li data-path="{{ post.url }}" hidden>
+        <button class="admin-post" type="button">
+          <span class="admin-post-title">{{ post.title | escape }}{% if post.subtitle %} — {{ post.subtitle | escape }}{% endif %}</span>
+          <span class="admin-post-meta"></span>
+        </button>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+
+  {%- comment %} 글을 고르면 오른쪽에서 열리는 상자. 뒤는 어둡게 가린다. 첫 줄은 댓글 수, 그 아래에 댓글이 나온다.
+      댓글마다 "고치기"가 있고, 고른 댓글은 아래의 단추로 지운다. {% endcomment %}
+  <div class="admin-dim" hidden></div>
+  <aside class="admin-side" role="dialog" aria-modal="true" aria-labelledby="admin-side-title" tabindex="-1" hidden>
+    <header class="admin-side-head">
+      <h2 class="admin-side-title" id="admin-side-title"></h2>
+      <a class="admin-side-link">글 보기</a>
+      <button class="admin-close" type="button">닫기</button>
+    </header>
+    <div class="admin-side-body">
+      <p class="comment-total">댓글 <span class="comment-count">0</span></p>
+      <p class="comment-status" role="status"></p>
+      <ol class="comment-list"></ol>
+    </div>
+    <footer class="admin-side-foot">
+      <label class="admin-all"><input type="checkbox"> 모두 선택</label>
+      <button class="admin-delete" type="button" disabled>선택한 댓글 지우기</button>
+    </footer>
+  </aside>
+</section>
